@@ -1,0 +1,24 @@
+.card .d-flex{
+    display: none;
+}
+.name{
+    width: 400px !important;
+  
+}
+.caption{
+    width: 400px !important;
+}
+.container{
+   /* background-color: rgb(4, 226, 193) ; */
+  width: 500px !important;
+   
+    
+   
+}
+.updatebtn{
+    display: none;
+  
+}
+.btn-danger{
+    margin-left: 20px !important;
+}

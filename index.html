@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    
+</head>
+<body>
+
+    <!------------------------- input -------------------->
+
+
+    <div class="container mx-auto ">
+
+        <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label">Name</label>
+            <input type="email" class="form-control name" id="exampleFormControlInput1" placeholder="Enter Your Name">
+            <small class="name-error text-danger"></small>
+        </div>
+        <div class="mb-3">
+            <label for="exampleFormControlTextarea1" class="form-label">Caption</label>
+            <textarea class="form-control caption" id="exampleFormControlTextarea1" rows="3"
+                placeholder="Whats Your Mind"></textarea>
+                <small class="caption-error text-danger"></small>
+        </div>
+        <button type="button" class="btn btn-info updatebtn">Update</button>
+        <button type="button" class="btn btn-dark postbtn">Post</button>
+
+        <!------------------------- input -------------------->
+
+        <!---------------------- card ---------------------->
+        <div class=" allpost d-flex flex-wrap gap-3 ">
+            <!-- <div class="card mt-4" style="width: 18rem;">
+                <div class="card-body">
+                    <h5 class="card-title">Name</h5>
+                    <p class="card-text">Caption</p>
+                    <button class="btn btn-primary">Edit</button>
+                    <button class="btn btn-danger">Delete</button>
+                </div>
+            </div> -->
+            
+        </div>
+        <!---------------------- card ---------------------->
+    </div>
+
+
+
+
+
+
+
+
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+
+</html>
