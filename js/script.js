@@ -1,119 +1,116 @@
+// selectors
+const nameInput = document.querySelector(".name");
+const captionInput = document.querySelector(".caption");
+const postBtn = document.querySelector(".postbtn");
+const updateBtn = document.querySelector(".updatebtn");
+const allPost = document.querySelector(".allpost");
 
-let name = document.querySelector(".name")
-let caption = document.querySelector(".caption")
-let postbtn = document.querySelector(".postbtn")
-let allpost = document.querySelector(".allpost")
-let updatebtn = document.querySelector(".updatebtn")
+const nameError = document.querySelector(".name-error");
+const captionError = document.querySelector(".caption-error");
 
-let nameError = document.querySelector(".name-error")
-let captionError = document.querySelector(".caption-error")
+// state
+let posts = [];
+let editIndex = null;
 
+// hide update button initially
+updateBtn.style.display = "none";
 
+// post handler
+postBtn.addEventListener("click", addPost);
+updateBtn.addEventListener("click", updatePost);
 
+function addPost() {
+  clearErrors();
 
-let arr = []
-let storindex
+  if (!validateInputs()) return;
 
-postbtn.addEventListener("click", function () {
+  posts.push({
+    name: nameInput.value.trim(),
+    caption: captionInput.value.trim(),
+  });
 
- // প্রথমে আগের error মুছে ফেলি
-    nameError.textContent = ""
-    captionError.textContent = ""
-
-    // 🛑 Validation চেক
-    if (name.value.trim() === "") {
-        nameError.textContent = "Please enter a name."
-        return
-    }
-
-    if (caption.value.trim() === "") {
-        captionError.textContent = "Please enter a caption."
-        return
-    }
-
-
-    
-    arr.push({
-        name: name.value,
-        caption: caption.value,
-
-
-    })
-   
-
-    allpost.innerHTML = ""
-    display()
-    name.value = ""
-    caption.value = ""
-
-
-})
-updatebtn.addEventListener("click",function(){
-
-
- if (name.value.trim() === "") {
-        alert("Please enter both Name and Caption before updating!")
-        return
-    }
-
-
-    arr[storindex].name=name.value
-    arr[storindex].caption=caption.value
-    allpost.innerHTML=""
-    display()
-
-
-    name.value=""
-    caption.value=""
-     updatebtn.style.display="none"
-         postbtn.style.display="block"
-})
-//  if (name === "" || caption === "") {
-//         innerHTML("Please fill both Name and Caption!");
-//         return;
-//     }
-
-
-function display() {
-    arr.map(item => {
-        allpost.innerHTML += ` <div class="card mt-4" style="width: 18rem;">
-                <div class="card-body">
-                    <h5 class="card-title">${item.name}</h5>
-                    <p class="card-text">${item.caption}</p>
-                    <button class="btn btn-primary edit">Edit</button>
-                    <button class="btn btn-danger delete">Delete</button>
-                </div>
-            </div>`
-    })
-
-
-    let deletebtn = document.querySelectorAll(".delete")
-    let convertdeletebtn = Array.from(deletebtn)
-
-    convertdeletebtn.map((item, index) => {
-        item.addEventListener("click", function () {
-            arr.splice(index, 1)
-            allpost.innerHTML = ""
-            display()
-        })
-    })
-
-    let editbtn = document.querySelectorAll(".edit")
-    let converteditbtn = Array.from(editbtn)
-
-    converteditbtn.map((item, index) => {
-        item.addEventListener("click", function () {
-
-         updatebtn.style.display="block"
-         postbtn.style.display="none"
-
-            name.value = arr[index].name
-            caption.value = arr[index].caption
-         storindex=index
-         
-        })
-    })
+  resetForm();
+  renderPosts();
 }
 
+function updatePost() {
+  if (editIndex === null) return;
 
+  posts[editIndex].name = nameInput.value.trim();
+  posts[editIndex].caption = captionInput.value.trim();
 
+  resetForm();
+  toggleButtons(false);
+  renderPosts();
+}
+
+function renderPosts() {
+  allPost.innerHTML = "";
+
+  posts.forEach((post, index) => {
+    allPost.innerHTML += `
+      <div class="card post-card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">${post.name}</h5>
+          <p class="card-text">${post.caption}</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary edit-btn" data-index="${index}">Edit</button>
+            <button class="btn btn-sm btn-outline-danger delete-btn" data-index="${index}">Delete</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  attachPostEvents();
+}
+
+function attachPostEvents() {
+  document.querySelectorAll(".delete-btn").forEach(btn => {
+    btn.addEventListener("click", e => {
+      posts.splice(e.target.dataset.index, 1);
+      renderPosts();
+    });
+  });
+
+  document.querySelectorAll(".edit-btn").forEach(btn => {
+    btn.addEventListener("click", e => {
+      editIndex = e.target.dataset.index;
+      nameInput.value = posts[editIndex].name;
+      captionInput.value = posts[editIndex].caption;
+      toggleButtons(true);
+    });
+  });
+}
+
+function validateInputs() {
+  let valid = true;
+
+  if (!nameInput.value.trim()) {
+    nameError.textContent = "Name is required";
+    valid = false;
+  }
+
+  if (!captionInput.value.trim()) {
+    captionError.textContent = "Caption is required";
+    valid = false;
+  }
+
+  return valid;
+}
+
+function clearErrors() {
+  nameError.textContent = "";
+  captionError.textContent = "";
+}
+
+function resetForm() {
+  nameInput.value = "";
+  captionInput.value = "";
+  editIndex = null;
+}
+
+function toggleButtons(isEdit) {
+  updateBtn.style.display = isEdit ? "inline-block" : "none";
+  postBtn.style.display = isEdit ? "none" : "inline-block";
+}

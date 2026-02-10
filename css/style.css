@@ -1,24 +1,124 @@
-.card .d-flex{
-    display: none;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
 }
-.name{
-    width: 400px !important;
-  
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.caption{
-    width: 400px !important;
+
+.container {
+  max-width: 1200px;
 }
-.container{
-   /* background-color: rgb(4, 226, 193) ; */
-  width: 500px !important;
-   
-    
-   
+
+.card {
+  border-radius: 16px;
+  background: rgba(88, 215, 224, 0.95);
+  backdrop-filter: blur(10px);
 }
-.updatebtn{
-    display: none;
-  
+
+.form-control {
+  border-radius: 10px;
+  padding: 12px;
 }
-.btn-danger{
-    margin-left: 20px !important;
+
+.form-control:focus {
+  box-shadow: none;
+  border-color: #764ba2;
+}
+
+
+.btn {
+  border-radius: 8px;
+  padding: 8px 18px;
+}
+
+.postbtn {
+  background: linear-gradient(135deg, #43cea2, #185a9d);
+  color: #fff;
+  border: none;
+}
+
+.updatebtn {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  border: none;
+  color: #000;
+}
+
+.allpost {
+  justify-content: center;
+}
+
+
+.post-card {
+  width: 100%;
+  max-width: 280px;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-6px);
+}
+
+
+.card-title {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.card-text {
+  font-size: 14px;
+  color: #555;
+}
+
+/* ===================== */
+/* Responsive Section */
+/* ===================== */
+
+@media (max-width: 992px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    align-items: flex-start;
+    padding-top: 30px;
+  }
+
+  .allpost {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .post-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .card {
+    padding: 20px !important;
+  }
+
+  h4 {
+    font-size: 18px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .d-flex.gap-2 {
+    flex-direction: column;
+  }
 }
